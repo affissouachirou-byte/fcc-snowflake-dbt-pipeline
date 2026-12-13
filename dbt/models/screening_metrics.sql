@@ -1,0 +1,3 @@
+SELECT DECISION, COUNT(*) AS TOTALRECORDS
+FROM {{ ref('stg_screening_alerts') }}
+GROUP BY DECISION

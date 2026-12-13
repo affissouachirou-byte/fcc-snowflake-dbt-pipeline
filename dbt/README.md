@@ -1,0 +1,4 @@
+# Run in Snowsight
+Create a native dbt project named `fcc_analytics`, using the existing authorised warehouse, database `FCC_PORTFOLIO_LAB`, schema `DBT_LAB`, and an appropriately privileged role. Keep Snowsight's generated execution profile. Copy the project configuration and the four model files into it; remove default example models if present. Do not publish your execution profile or account details.
+
+After Snowflake scenario C succeeds, select **Build**. Expected: 2 models and 4 tests pass (6 operations, excluding template models). To reproduce a failure without changing Bronze, temporarily replace the DECISION expression in the staging model with `CASE WHEN ALERTID = 15 THEN 'UNKNOWN' ELSE UPPER(TRIM(DECISION)) END AS DECISION`. Build again: 4 pass, 1 error, 1 skip expected. Restore the original model and build again. Existing views are not rolled back or isolated by failed tests.

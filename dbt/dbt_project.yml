@@ -1,0 +1,8 @@
+name: fcc_analytics
+version: '1.0.0'
+config-version: 2
+profile: fcc_analytics
+model-paths: [models]
+models:
+  fcc_analytics:
+    +materialized: view

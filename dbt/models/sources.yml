@@ -1,0 +1,7 @@
+version: 2
+sources:
+  - name: bronze
+    database: FCC_PORTFOLIO_LAB
+    schema: BRONZE
+    tables:
+      - name: SCREENING_ALERTS_RAW

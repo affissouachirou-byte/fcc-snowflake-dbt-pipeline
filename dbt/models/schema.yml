@@ -1,0 +1,27 @@
+version: 2
+models:
+  - name: stg_screening_alerts
+    description: Standardises synthetic screening alerts.
+    columns:
+      - name: ALERTID
+        description: Unique screening alert identifier.
+        tests:
+          - unique
+          - not_null
+      - name: ALERTDATE
+        description: Screening alert date.
+      - name: CHANNEL
+        description: Transaction screening channel.
+      - name: DECISION
+        description: Synthetic alert classification.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['FP', 'TP', 'REVIEW']
+  - name: screening_metrics
+    description: Counts alerts by decision.
+    columns:
+      - name: DECISION
+        description: Alert classification.
+      - name: TOTALRECORDS
+        description: Number of alerts per decision.

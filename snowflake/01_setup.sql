@@ -1,0 +1,25 @@
+-- Run once in a sandbox. Stop if this database already exists.
+-- Use an existing authorised warehouse; replace COMPUTE_WH throughout if needed.
+CREATE DATABASE FCC_PORTFOLIO_LAB;
+USE DATABASE FCC_PORTFOLIO_LAB;
+USE WAREHOUSE COMPUTE_WH;
+CREATE SCHEMA BRONZE;
+CREATE SCHEMA SILVER;
+CREATE SCHEMA GOLD;
+CREATE SCHEMA DBT_LAB;
+CREATE TABLE BRONZE.SCREENING_ALERTS_RAW (
+    ALERTID INTEGER, ALERTDATE DATE, CHANNEL VARCHAR, DECISION VARCHAR
+);
+INSERT INTO BRONZE.SCREENING_ALERTS_RAW VALUES
+    (1, '2026-12-01', 'SWIFT', 'FP'),
+    (2, '2026-12-01', 'SEPA', 'TP'),
+    (3, '2026-12-01', 'SWIFT', 'FP'),
+    (4, '2026-12-01', 'SEPA', 'REVIEW'),
+    (5, '2026-12-01', 'SWIFT', 'TP'),
+    (6, '2026-12-01', 'INTERNAL', 'FP'),
+    (7, '2026-12-01', 'SEPA', 'FP'),
+    (8, '2026-12-01', 'INTERNAL', 'TP'),
+    (9, '2026-12-01', 'SWIFT', 'REVIEW'),
+    (10, '2026-12-01', 'SEPA', 'FP'),
+    (11, '2026-12-01', 'SWIFT', 'TP'),
+    (12, '2026-12-01', 'INTERNAL', 'FP');

@@ -1,0 +1,9 @@
+profiles.yml
+dbt_projects_profiles.yml
+.env
+*.pem
+*.p8
+target/
+logs/
+dbt_packages/
+__pycache__/
